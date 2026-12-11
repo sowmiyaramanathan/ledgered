@@ -8,17 +8,31 @@ import (
 )
 
 var (
+	HEmptyBody *AppError
+
 	SSameAccoutErr        *AppError
 	SInvalidSignAmountErr *AppError
 	SEntryBalanceErr      *AppError
 	SInvalidAmountErr     *AppError
 	SAccountNotFoundErr   *AppError
 	SCurrencyMismatchErr  *AppError
+	SInvalidReqError      *AppError
+	SUnsupportedEvent     *AppError
+
+	MDuplicatePayloadMismatch *AppError
 
 	DBError *AppError
 )
 
 func RegisterAppErrors() {
+	HEmptyBody = &AppError{
+		Title:      "Empty body",
+		Detail:     "%s",
+		Code:       "1501",
+		StatusCode: http.StatusBadRequest,
+		IsInternal: false,
+	}
+
 	SSameAccoutErr = &AppError{
 		Title:      "Transaction Between Same Account",
 		Detail:     "source and destination must differ",
@@ -61,6 +75,20 @@ func RegisterAppErrors() {
 		StatusCode: http.StatusBadRequest,
 		IsInternal: false,
 	}
+	SInvalidReqError = &AppError{
+		Title:      "Invalid request",
+		Detail:     "Invalid request parameters",
+		Code:       "3507",
+		StatusCode: http.StatusBadRequest,
+		IsInternal: false,
+	}
+	SUnsupportedEvent = &AppError{
+		Title:      "UnSuppported Event",
+		Detail:     "Event not supported",
+		Code:       "3508",
+		StatusCode: http.StatusBadRequest,
+		IsInternal: false,
+	}
 
 	DBError = &AppError{
 		Title:      "DB Connection Issue",
@@ -68,6 +96,13 @@ func RegisterAppErrors() {
 		Code:       "4501",
 		StatusCode: http.StatusInternalServerError,
 		IsInternal: true,
+	}
+	MDuplicatePayloadMismatch = &AppError{
+		Title:      "Duplicate Event",
+		Detail:     "Event ID already exists with a different payload",
+		Code:       "4502",
+		StatusCode: http.StatusBadRequest,
+		IsInternal: false,
 	}
 }
 
