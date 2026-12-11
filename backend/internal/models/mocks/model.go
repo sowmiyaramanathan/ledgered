@@ -97,6 +97,78 @@ func (_c *MockModel_CreateTransaction_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// CreateTransferFromEvent provides a mock function for the type MockModel
+func (_mock *MockModel) CreateTransferFromEvent(ctx context.Context, transfer *packet.TransferData, event *entities.Event) (bool, error) {
+	ret := _mock.Called(ctx, transfer, event)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreateTransferFromEvent")
+	}
+
+	var r0 bool
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *packet.TransferData, *entities.Event) (bool, error)); ok {
+		return returnFunc(ctx, transfer, event)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *packet.TransferData, *entities.Event) bool); ok {
+		r0 = returnFunc(ctx, transfer, event)
+	} else {
+		r0 = ret.Get(0).(bool)
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *packet.TransferData, *entities.Event) error); ok {
+		r1 = returnFunc(ctx, transfer, event)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockModel_CreateTransferFromEvent_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreateTransferFromEvent'
+type MockModel_CreateTransferFromEvent_Call struct {
+	*mock.Call
+}
+
+// CreateTransferFromEvent is a helper method to define mock.On call
+//   - ctx context.Context
+//   - transfer *packet.TransferData
+//   - event *entities.Event
+func (_e *MockModel_Expecter) CreateTransferFromEvent(ctx any, transfer any, event any) *MockModel_CreateTransferFromEvent_Call {
+	return &MockModel_CreateTransferFromEvent_Call{Call: _e.mock.On("CreateTransferFromEvent", ctx, transfer, event)}
+}
+
+func (_c *MockModel_CreateTransferFromEvent_Call) Run(run func(ctx context.Context, transfer *packet.TransferData, event *entities.Event)) *MockModel_CreateTransferFromEvent_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *packet.TransferData
+		if args[1] != nil {
+			arg1 = args[1].(*packet.TransferData)
+		}
+		var arg2 *entities.Event
+		if args[2] != nil {
+			arg2 = args[2].(*entities.Event)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockModel_CreateTransferFromEvent_Call) Return(duplicate bool, err error) *MockModel_CreateTransferFromEvent_Call {
+	_c.Call.Return(duplicate, err)
+	return _c
+}
+
+func (_c *MockModel_CreateTransferFromEvent_Call) RunAndReturn(run func(ctx context.Context, transfer *packet.TransferData, event *entities.Event) (bool, error)) *MockModel_CreateTransferFromEvent_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CreateTransferInTxn provides a mock function for the type MockModel
 func (_mock *MockModel) CreateTransferInTxn(ctx context.Context, transfer *packet.TransferData) error {
 	ret := _mock.Called(ctx, transfer)

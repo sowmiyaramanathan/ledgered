@@ -3,6 +3,7 @@ package services
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 
 	"ledgerd/apperrors"
@@ -49,20 +50,15 @@ func TestRecordTransaction(t *testing.T) {
 
 		var captured *packet.TransferData
 
-		model.On(
-			"CreateTransferInTxn",
-			ctx,
-			mock.AnythingOfType("*packet.TransferData"),
-		).
-			Run(func(args mock.Arguments) {
-				captured = args.Get(1).(*packet.TransferData)
-			}).
-			Return(nil).Once()
+		model.On("CreateTransferInTxn", ctx, mock.AnythingOfType("*packet.TransferData")).Run(func(args mock.Arguments) {
+			captured = args.Get(1).(*packet.TransferData)
+		}).Return(nil).Once()
 
 		svc := &service{model: model}
 
 		err := svc.RecordTransaction(ctx, validReq)
 
+		fmt.Print(err, "err")
 		require.NoError(t, err)
 		require.NotNil(t, captured)
 

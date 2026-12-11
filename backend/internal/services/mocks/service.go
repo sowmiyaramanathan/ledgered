@@ -38,6 +38,84 @@ func (_m *MockService) EXPECT() *MockService_Expecter {
 	return &MockService_Expecter{mock: &_m.Mock}
 }
 
+// ProcessEvent provides a mock function for the type MockService
+func (_mock *MockService) ProcessEvent(ctx context.Context, event *packet.WebhookEvent, source string, rawPayload []byte) (bool, error) {
+	ret := _mock.Called(ctx, event, source, rawPayload)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ProcessEvent")
+	}
+
+	var r0 bool
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *packet.WebhookEvent, string, []byte) (bool, error)); ok {
+		return returnFunc(ctx, event, source, rawPayload)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *packet.WebhookEvent, string, []byte) bool); ok {
+		r0 = returnFunc(ctx, event, source, rawPayload)
+	} else {
+		r0 = ret.Get(0).(bool)
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *packet.WebhookEvent, string, []byte) error); ok {
+		r1 = returnFunc(ctx, event, source, rawPayload)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockService_ProcessEvent_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ProcessEvent'
+type MockService_ProcessEvent_Call struct {
+	*mock.Call
+}
+
+// ProcessEvent is a helper method to define mock.On call
+//   - ctx context.Context
+//   - event *packet.WebhookEvent
+//   - source string
+//   - rawPayload []byte
+func (_e *MockService_Expecter) ProcessEvent(ctx any, event any, source any, rawPayload any) *MockService_ProcessEvent_Call {
+	return &MockService_ProcessEvent_Call{Call: _e.mock.On("ProcessEvent", ctx, event, source, rawPayload)}
+}
+
+func (_c *MockService_ProcessEvent_Call) Run(run func(ctx context.Context, event *packet.WebhookEvent, source string, rawPayload []byte)) *MockService_ProcessEvent_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *packet.WebhookEvent
+		if args[1] != nil {
+			arg1 = args[1].(*packet.WebhookEvent)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 []byte
+		if args[3] != nil {
+			arg3 = args[3].([]byte)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockService_ProcessEvent_Call) Return(duplicate bool, err error) *MockService_ProcessEvent_Call {
+	_c.Call.Return(duplicate, err)
+	return _c
+}
+
+func (_c *MockService_ProcessEvent_Call) RunAndReturn(run func(ctx context.Context, event *packet.WebhookEvent, source string, rawPayload []byte) (bool, error)) *MockService_ProcessEvent_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // RecordTransaction provides a mock function for the type MockService
 func (_mock *MockService) RecordTransaction(ctx context.Context, req *packet.TransferReq) error {
 	ret := _mock.Called(ctx, req)
