@@ -17,8 +17,9 @@ type Model interface {
 	GetAccountByID(ctx context.Context, ID uuid.UUID) (account *entities.Account, err error)
 
 	CreateTransaction(ctx context.Context, txn *entities.Transaction) (err error)
-
 	CreateTransferInTxn(ctx context.Context, transfer *packet.TransferData) (err error)
+
+	CreateTransferFromEvent(ctx context.Context, transfer *packet.TransferData, event *entities.Event) (duplicate bool, err error)
 }
 
 func New(db *gorm.DB) Model {

@@ -14,6 +14,7 @@ func main() {
 		&entities.Account{},
 		&entities.Entry{},
 		&entities.Transaction{},
+		&entities.Event{},
 	)
 	if err != nil {
 		panic(fmt.Sprintf("Failed to load gorm schema: %v", err))

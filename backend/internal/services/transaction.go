@@ -12,8 +12,11 @@ import (
 )
 
 func (s *service) RecordTransaction(ctx context.Context, req *packet.TransferReq) (err error) {
+	if req == nil {
+		return apperrors.SInvalidReqError
+	}
 
-	if req == nil || req.AmountMinor <= 0 {
+	if req.AmountMinor <= 0 {
 		return apperrors.SInvalidAmountErr
 	}
 
@@ -39,22 +42,20 @@ func (s *service) RecordTransaction(ctx context.Context, req *packet.TransferReq
 		return apperrors.SCurrencyMismatchErr
 	}
 
-	if req.AmountMinor < 0 {
-		return apperrors.SEntryBalanceErr
-	}
+	now := time.Now()
 
 	transferData := &packet.TransferData{
 		FromEntry: &entities.Entry{
 			ID:        uuid.New(),
 			AccountID: fromAcc.ID,
 			Amount:    -req.AmountMinor,
-			CreatedAt: time.Now(),
+			CreatedAt: now,
 		},
 		ToEntry: &entities.Entry{
 			ID:        uuid.New(),
 			AccountID: toAcc.ID,
 			Amount:    req.AmountMinor,
-			CreatedAt: time.Now(),
+			CreatedAt: now,
 		},
 		Transaction: &entities.Transaction{
 			ID: uuid.New(),
@@ -74,7 +75,7 @@ func (s *service) RecordTransaction(ctx context.Context, req *packet.TransferReq
 
 func validateTransfer(data *packet.TransferData) error {
 	if data == nil || data.FromEntry == nil ||
-		data.ToEntry == nil || data.Transaction == nil {
+		data.ToEntry == nil || data.Transaction == nil || data.FromEntry.Amount >= 0 {
 		return apperrors.SEntryBalanceErr
 	}
 

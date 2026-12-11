@@ -1,20 +1,19 @@
 package handlers
 
 import (
+	v1 "ledgerd/internal/handlers/v1"
+	"ledgerd/internal/handlers/webooks"
 	"ledgerd/internal/services"
-	"net/http"
 )
 
-type handler struct {
-	service services.Service
+type Handler struct {
+	V1         v1.HandlerV1
+	Webhandler webooks.WebhookHandler
 }
 
-type Handler interface {
-	RecordTransfer(w http.ResponseWriter, r *http.Request) (err error)
-}
-
-func New(s *services.Service) Handler {
-	return &handler{
-		service: *s,
+func New(s *services.Service, secret string) *Handler {
+	return &Handler{
+		V1:         v1.New(s),
+		Webhandler: webooks.NewWebhookHandler(s, secret),
 	}
 }

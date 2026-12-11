@@ -1,4 +1,4 @@
-package handlers
+package v1
 
 import (
 	"context"
@@ -8,12 +8,12 @@ import (
 	"net/http"
 )
 
-func (h *handler) RecordTransfer(w http.ResponseWriter, r *http.Request) (err error) {
+func (h *handlerV1) RecordTransfer(w http.ResponseWriter, r *http.Request) {
 	req := &packet.TransferReq{}
-	err = json.NewDecoder(r.Body).Decode(&req)
+	err := json.NewDecoder(r.Body).Decode(&req)
 	if err != nil {
 		slog.Debug("error while parsing", "error", err)
-		return err
+		return
 	}
 
 	err = h.service.RecordTransaction(context.Background(), req)
